@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Accessibility, ArrowRight, BookOpen, CircleCheck, House, HandHeart, Users } from "lucide-react";
@@ -11,13 +10,14 @@ import { getActiveServices, getSettings } from "@/lib/content";
 import { resolveImageUrl } from "@/lib/image";
 import { IMAGES } from "@/lib/defaults";
 import { SITE_URL } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
+import { landingForServiceSlug, serviceHref, serviceImageAlt } from "@/lib/landing";
 
-export const metadata: Metadata = {
-  title: "Foot Care Services in Calgary: Senior, Diabetic & Nail Care",
-  description:
-    "Mobile foot care services in Calgary, at your home, care facility or hospital: senior foot care, diabetic foot care, nail trimming, thickened and ingrown nails, corns, calluses and Onyfix. Free assessment for new clients.",
-  alternates: { canonical: "/services" },
-};
+export const metadata = buildMetadata({
+  title: "Foot Care Services in Calgary: Senior, Diabetic & Nail Care | Foot Aid",
+  description: "Mobile foot care in Calgary: diabetic, senior, thick and ingrown nail, corn and callus care and Onyfix. Free assessment for new clients.",
+  path: "/services",
+});
 
 const AUDIENCE = [
   { Icon: Users, title: "All Ages", text: "Professional foot and nail care for adults of every age." },
@@ -37,18 +37,19 @@ export default async function ServicesPage() {
           name: s.title,
           description: s.shortDescription,
           serviceType: "Mobile foot care",
-          url: `${SITE_URL}/services#${s.slug}`,
+          url: `${SITE_URL}${serviceHref(s.slug)}`,
           areaServed: "Calgary, AB and surrounding areas",
           provider: { "@id": `${SITE_URL}/#business` },
         }))}
       />
       <PageHero
         eyebrow="Our Services"
-        title={"Advanced Foot Care\nWherever You Are"}
-        highlight="Advanced Foot Care"
+        title="Foot Care Services in Calgary"
+        highlight="Foot Care Services"
         intro="Mobile-only foot care nursing in Calgary for people of all ages. We come to your home, care facility or hospital. New clients start with a free foot assessment."
         image={IMAGES.footHold}
         imageAlt="Nurse holding a client's foot during an assessment"
+        breadcrumbs={[{ name: "Services" }]}
       />
 
       <section className="py-14 sm:py-20" aria-label="Service list">
@@ -62,7 +63,7 @@ export default async function ServicesPage() {
                 <div className={`relative min-h-[240px] overflow-hidden ${i % 2 ? "md:order-2" : ""}`}>
                   <Image
                     src={resolveImageUrl(s.imageUrl)}
-                    alt=""
+                    alt={serviceImageAlt(s.slug, s.title)}
                     fill
                     sizes="(min-width:768px) 45vw, 100vw"
                     className="object-cover transition duration-700 hover:scale-105"
@@ -113,10 +114,15 @@ export default async function ServicesPage() {
                       <figcaption className="mt-2 text-xs text-muted">Real client result, shared with permission. Individual results vary.</figcaption>
                     </figure>
                   )}
-                  <div>
-                    <Link href={`/booking?service=${encodeURIComponent(s.title)}`} className="btn-primary mt-7">
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    <Link href={`/booking?service=${encodeURIComponent(s.title)}`} className="btn-primary">
                       Book This Service <ArrowRight className="h-4 w-4" aria-hidden />
                     </Link>
+                    {landingForServiceSlug(s.slug) && (
+                      <Link href={serviceHref(s.slug)} className="btn-outline">
+                        Learn more about {landingForServiceSlug(s.slug)!.name}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

@@ -9,15 +9,12 @@ import { DriveToYou } from "@/components/home/DriveToYou";
 import { BenefitsSection } from "@/components/home/BenefitsSection";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { buildMetadata } from "@/lib/seo";
 import { getActiveServices, getHomeContent, getPublishedTestimonials, getSettings } from "@/lib/content";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  return {
-    title: { absolute: s.seoTitle },
-    description: s.seoDescription,
-    alternates: { canonical: "/" },
-  };
+  return buildMetadata({ title: s.seoTitle, description: s.seoDescription, path: "/" });
 }
 
 export default async function HomePage() {

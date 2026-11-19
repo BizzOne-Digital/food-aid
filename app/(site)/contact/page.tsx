@@ -1,14 +1,17 @@
-import type { Metadata } from "next";
 import { Mail, MapPin, Phone, Navigation } from "lucide-react";
+import Link from "next/link";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { locationHref } from "@/lib/landing";
 import { getAboutContent, getSettings } from "@/lib/content";
 import { telHref } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Foot Aid for mobile foot care in Calgary and surrounding areas. Call, email or send us a message.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = buildMetadata({
+  title: "Contact Foot Aid | Mobile Foot Care Nurse in Calgary",
+  description: "Contact Foot Aid for mobile foot care in Calgary and area. Call 587-707-1099, email or send a message to book your visit.",
+  path: "/contact",
+});
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ subject?: string }> }) {
   const [{ subject }, settings, about] = await Promise.all([searchParams, getSettings(), getAboutContent()]);
@@ -24,9 +27,10 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <section className="bg-soft pb-16 pt-12 sm:pb-24 sm:pt-16">
         <div className="container-x">
           <div className="max-w-3xl animate-fade-up">
+            <Breadcrumbs items={[{ name: "Contact" }]} className="mb-5" />
             <p className="eyebrow">Contact Us</p>
             <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
-              We Are Here to <span className="text-brand">Help</span>
+              Contact Your Calgary <span className="text-brand">Mobile Foot Care Nurse</span>
             </h1>
             <p className="mt-4 text-lg text-muted">
               Have a question about our services or service area? Send a message or call us directly.
@@ -58,31 +62,39 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section className="py-14 sm:py-20" aria-labelledby="map-heading">
+      {/* Mobile-only service: a list of areas instead of a street-address map. */}
+      <section id="service-area" className="scroll-mt-28 py-14 sm:py-20" aria-labelledby="area-heading">
         <div className="container-x grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-center">
           <div>
             <p className="eyebrow">Service Area</p>
-            <h2 id="map-heading" className="h-section mt-3">
-              Calgary &amp; Surrounding Areas
+            <h2 id="area-heading" className="h-section mt-3">
+              Serving Calgary and Area
             </h2>
-            <p className="mt-4 text-[16px] leading-relaxed text-ink/80">{about.serviceAreasText}</p>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {about.serviceAreas.map((a) => (
-                <li key={a} className="rounded-full bg-brand-50 px-4 py-1.5 text-sm font-semibold text-brand">
-                  {a}
+            <p className="mt-4 text-[16px] leading-relaxed text-ink/80">
+              Foot Aid is a mobile service with no clinic address. We come to you at home, in a care facility or in hospital. {about.serviceAreasText}
+            </p>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {about.serviceAreas.map((a) => {
+              const href = locationHref(a);
+              const cls = "flex items-center gap-2.5 rounded-xl bg-white px-4 py-4 text-[15px] font-semibold text-ink shadow-card ring-1 ring-line";
+              return (
+                <li key={a}>
+                  {href ? (
+                    <Link href={href} className={`${cls} transition hover:-translate-y-0.5 hover:text-brand`}>
+                      <MapPin className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+                      {a}
+                    </Link>
+                  ) : (
+                    <span className={cls}>
+                      <MapPin className="h-5 w-5 shrink-0 text-brand" aria-hidden />
+                      {a}
+                    </span>
+                  )}
                 </li>
-              ))}
-            </ul>
-          </div>
-          <div className="overflow-hidden rounded-3xl shadow-card ring-1 ring-line">
-            <iframe
-              title="Map of Calgary, Alberta service area"
-              src="https://www.google.com/maps?q=Calgary,+Alberta&z=10&output=embed"
-              className="h-[340px] w-full sm:h-[400px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-          </div>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </>

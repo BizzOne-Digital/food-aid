@@ -4,11 +4,14 @@ import { OfferBar } from "@/components/layout/OfferBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getAboutContent, getActiveServices, getHomeContent, getSettings } from "@/lib/content";
 import { SITE_URL, telHref } from "@/lib/site";
+import { resolveImageUrl } from "@/lib/image";
+import { serviceHref } from "@/lib/landing";
 
 export const revalidate = 300;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const [settings, home, about, services] = await Promise.all([getSettings(), getHomeContent(), getAboutContent(), getActiveServices()]);
+  const sameAs = Object.values(settings.social).filter((u) => /^https?:\/\//.test(u));
   return (
     <>
       <JsonLd
@@ -17,23 +20,25 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           "@type": ["MedicalBusiness", "LocalBusiness"],
           "@id": `${SITE_URL}/#business`,
           name: settings.businessName,
-          description: settings.seoDescription,
-          slogan: "Mobile foot care nurse in Calgary",
-          url: SITE_URL,
+          description: "Mobile foot care nurse service in Calgary. We visit homes, care facilities and hospitals.",
+          slogan: "Healthy, pain-free feet. We come to you.",
+          url: `${SITE_URL}/`,
+          image: `${SITE_URL}/images/og-image.jpg`,
+          logo: settings.logoUrl ? `${SITE_URL}${resolveImageUrl(settings.logoUrl)}` : `${SITE_URL}/images/foot-aid-logo.png`,
           email: settings.email,
           telephone: telHref(settings.phone).replace("tel:", ""),
           address: { "@type": "PostalAddress", addressLocality: "Calgary", addressRegion: "AB", addressCountry: "CA" },
           areaServed: about.serviceAreas.map((name) => ({ "@type": "City", name: `${name}, AB` })),
+          ...(sameAs.length ? { sameAs } : {}),
           knowsAbout: ["Mobile foot care", "Senior foot care", "Diabetic foot care", "Nail trimming", "Corn and callus care"],
           hasOfferCatalog: {
             "@type": "OfferCatalog",
             name: "Foot care services",
             itemListElement: services.map((s) => ({
               "@type": "Offer",
-              itemOffered: { "@type": "Service", name: s.title, url: `${SITE_URL}/services#${s.slug}` },
+              itemOffered: { "@type": "Service", name: s.title, url: `${SITE_URL}${serviceHref(s.slug)}` },
             })),
           },
-          priceRange: "$$",
         }}
       />
       {settings.offerEnabled && settings.offerText && <OfferBar text={settings.offerText} />}

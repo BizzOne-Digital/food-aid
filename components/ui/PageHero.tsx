@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { resolveImageUrl } from "@/lib/image";
+import { Breadcrumbs, type Crumb } from "@/components/seo/Breadcrumbs";
 
 /** Minimal internal-page hero: light gray band, eyebrow, bold heading, optional image on the right. */
 export function PageHero({
@@ -9,6 +10,7 @@ export function PageHero({
   intro,
   image,
   imageAlt = "",
+  breadcrumbs,
 }: {
   eyebrow: string;
   title: string;
@@ -16,12 +18,15 @@ export function PageHero({
   intro?: string;
   image?: string;
   imageAlt?: string;
+  /** Trail after "Home"; renders visible breadcrumbs and BreadcrumbList schema. */
+  breadcrumbs?: Crumb[];
 }) {
   const lines = title.split("\n");
   return (
     <section className="relative overflow-hidden bg-soft">
       <div className={`container-x grid items-center gap-10 py-14 sm:py-16 ${image ? "lg:grid-cols-[1.1fr_1fr] lg:py-20" : "lg:py-20"}`}>
         <div className="animate-fade-up">
+          {breadcrumbs && <Breadcrumbs items={breadcrumbs} className="mb-5" />}
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[54px]">
             {lines.map((line, i) => (

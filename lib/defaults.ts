@@ -2,7 +2,7 @@
 const u = (id: string, w = 1600) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 export const IMAGES = {
-  hero: "/images/hero.png",
+  hero: "/images/hero.webp",
   aboutPreview: u("1627903634010-cacbe106fad2"),
   promo: u("1728497872607-fa0b98a3eb79", 2000),
   nurseSmiling: u("1765896387387-0538bc9f997e"),
@@ -179,7 +179,7 @@ export const defaultHome: HomeContent = {
   safetyTitle: "Careful, Hygienic Care Wherever You Are",
   safetyText:
     "We follow infection-prevention practices at every visit and are always happy to explain how our instruments are cleaned and prepared.",
-  safetyImage: "/images/img1.png",
+  safetyImage: "/images/img1.webp",
   safetyPoints: [
     "Clean instruments prepared for each client",
     "Disposable gloves and single-use supplies where appropriate",
@@ -191,7 +191,7 @@ export const defaultHome: HomeContent = {
   facilitiesTitle: "On-Site Foot Care for Hospitals & Care Facilities",
   facilitiesText:
     "We provide on-site foot care in hospitals, retirement homes, assisted living residences and long-term care facilities across Calgary, for individual patients or scheduled visits for multiple residents.",
-  facilitiesImage: "/images/img2.png",
+  facilitiesImage: "/images/img2.webp",
   facilitiesPoints: [
     "Bedside foot care for hospital patients",
     "Scheduled on-site visits for multiple residents",
@@ -292,7 +292,7 @@ export const defaultAbout: AboutContent = {
   title: "Professional Foot Care,\nDelivered to Your Home",
   intro:
     "Foot Aid is a mobile-only foot care nurse service. We bring professional foot care to homes, care facilities and hospitals across Calgary and surrounding areas, for people of all ages.",
-  heroImage: "/images/img2.png",
+  heroImage: "/images/img2.webp",
   story: {
     title: "Our Story",
     body:
@@ -303,13 +303,13 @@ export const defaultAbout: AboutContent = {
     title: "Why Mobile Foot Care Matters",
     body:
       "Untreated nail and skin concerns can lead to pain, infection and a higher risk of falls. When getting to an appointment is difficult, regular care is often delayed. Mobile foot care removes the travel, waiting rooms and stress, so problems are treated early and comfortably, at home, in a care facility or in hospital.",
-    image: "/images/img3.png",
+    image: "/images/img3.webp",
   },
   approach: {
     title: "Our Approach",
     body:
       "Every visit begins with listening. We complete a careful foot assessment, explain what we see in plain language, and agree on a care plan that suits your comfort and health needs. Treatments are gentle, hygienic and unhurried, using clean, properly prepared instruments and professional techniques.",
-    image: "/images/img6.png",
+    image: "/images/img6.webp",
   },
   whoWeHelpTitle: "Who We Help",
   whoWeHelp: [
@@ -319,7 +319,7 @@ export const defaultAbout: AboutContent = {
     "Hospital patients and those recovering from illness or surgery",
     "Anyone who finds it difficult to reach or care for their own feet",
   ],
-  whoWeHelpImage: "/images/img5.png",
+  whoWeHelpImage: "/images/img5.webp",
   whyChooseTitle: "Why Choose Us",
   whyChoose: [
     { icon: "Home", title: "Mobile-Only Visits", text: "We come to your home, facility or hospital." },
@@ -376,8 +376,8 @@ export const defaultSettings: SiteSettingsData = {
   offerText: "New clients: 20% OFF your first treatment visit, plus a Free Foot Assessment.",
   seoTitle: "Mobile Foot Care Nurse in Calgary | Foot Aid",
   seoDescription:
-    "Foot Aid is a mobile foot care nurse in Calgary. We come to your home, care facility or hospital for diabetic foot care, nail trimming, senior foot care, and corn and callus care. Free assessment for new clients.",
-  seoImage: IMAGES.hero,
+    "Mobile foot care nurse in Calgary. We visit your home, care facility or hospital for diabetic, senior and nail care. Free assessment for new clients.",
+  seoImage: "/images/og-image.jpg",
 };
 
 export type ServiceData = {
@@ -401,7 +401,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Free Foot Assessment",
     slug: "free-foot-assessment",
-    imageUrl: "/images/service1.png",
+    imageUrl: "/images/service1.webp",
     iconName: "ClipboardCheck",
     shortDescription: "A full check of your foot health and care needs. Free for new clients.",
     fullDescription:
@@ -423,7 +423,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Diabetic Foot Care",
     slug: "diabetic-foot-care",
-    imageUrl: "/images/img3.png",
+    imageUrl: "/images/img3.webp",
     iconName: "ShieldCheck",
     shortDescription: "Careful nail and skin care for clients living with diabetes.",
     fullDescription:
@@ -434,7 +434,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Senior Foot Care",
     slug: "senior-foot-care",
-    imageUrl: "/images/img6.png",
+    imageUrl: "/images/img6.webp",
     iconName: "Users",
     shortDescription: "Gentle, patient foot care for seniors, wherever they live.",
     fullDescription:
@@ -464,7 +464,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Ingrown Nail Care",
     slug: "ingrown-nail-care",
-    imageUrl: "/images/service2.png",
+    imageUrl: "/images/service2.webp",
     iconName: "Scissors",
     shortDescription: "Safe and professional care for uncomfortable or ingrown nails.",
     fullDescription:
@@ -475,7 +475,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Callus Care",
     slug: "callus-care",
-    imageUrl: "/images/service3.png",
+    imageUrl: "/images/service3.webp",
     iconName: "Layers",
     shortDescription: "Professional treatment of hard, thickened skin for healthier feet.",
     fullDescription:
@@ -486,7 +486,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Corn Care",
     slug: "corn-care",
-    imageUrl: "/images/service4.png",
+    imageUrl: "/images/service4.webp",
     iconName: "CircleDot",
     shortDescription: "Gentle treatment designed to relieve discomfort caused by corns.",
     fullDescription:
@@ -497,7 +497,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Involuted Nail Care",
     slug: "involuted-nail-care",
-    imageUrl: "/images/service5.png",
+    imageUrl: "/images/service5.webp",
     iconName: "Footprints",
     shortDescription: "Specialized care for curved or involuted nails.",
     fullDescription:
@@ -508,7 +508,7 @@ export const defaultServices: ServiceData[] = [
   {
     title: "Onyfix Correction",
     slug: "onyfix-correction",
-    imageUrl: "/images/service6.png",
+    imageUrl: "/images/service6.webp",
     iconName: "ShieldCheck",
     shortDescription: "Modern Onyfix nail correction designed to support healthier nail growth.",
     fullDescription:

@@ -10,12 +10,13 @@ export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
   { href: "/services", label: "Services" },
+  { href: "/care-facilities", label: "Hospitals & Facilities" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/booking", label: "Booking" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const FOOTER_EXTRA_LINKS = [{ href: "/care-facilities", label: "Hospitals & Facilities" }] as const;
+export const FOOTER_EXTRA_LINKS = [] as const;
 
 export function telHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;

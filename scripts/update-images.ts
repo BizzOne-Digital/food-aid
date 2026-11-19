@@ -19,9 +19,9 @@ async function main() {
     const r = await Service.updateOne({ slug: s.slug }, { $set: { imageUrl: s.imageUrl } });
     console.log(`  ${s.slug}: ${r.modifiedCount ? "updated" : "unchanged"}`);
   }
-  const h = await PageContent.updateOne({ key: "home" }, { $set: { "data.heroImage": "/images/hero.png" } });
+  const h = await PageContent.updateOne({ key: "home" }, { $set: { "data.heroImage": "/images/hero.webp" } });
   console.log(`  home hero: ${h.modifiedCount ? "updated" : "unchanged"}`);
-  const st = await SiteSettings.updateOne({ key: "site" }, { $set: { "data.seoImage": "/images/hero.png" } });
+  const st = await SiteSettings.updateOne({ key: "site" }, { $set: { "data.seoImage": "/images/hero.webp" } });
   console.log(`  seo image: ${st.modifiedCount ? "updated" : "unchanged"}`);
   await mongoose.disconnect();
 }

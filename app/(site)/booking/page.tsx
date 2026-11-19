@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { Clock, Mail, Phone, ShieldCheck } from "lucide-react";
 import { BookingForm } from "@/components/forms/BookingForm";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { FootIcon } from "@/components/ui/Icon";
 import { getHomeContent, getSettings } from "@/lib/content";
 import { telHref } from "@/lib/site";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Book an Appointment",
-  description:
-    "Book a mobile foot care nurse in Calgary. A nurse visits your home for senior, diabetic and routine foot care. New clients get 20% off their first treatment visit and a free foot assessment.",
-  alternates: { canonical: "/booking" },
-};
+export const metadata = buildMetadata({
+  title: "Book a Mobile Foot Care Visit in Calgary | Foot Aid",
+  description: "Book a mobile foot care nurse visit in Calgary. Home, facility or hospital. Free assessment for new clients.",
+  path: "/booking",
+});
 
 export default async function BookingPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {
   const [{ service }, settings, home] = await Promise.all([searchParams, getSettings(), getHomeContent()]);
@@ -18,6 +18,7 @@ export default async function BookingPage({ searchParams }: { searchParams: Prom
     <section className="bg-soft pb-16 pt-12 sm:pb-24 sm:pt-16">
       <div className="container-x">
         <div className="max-w-3xl animate-fade-up">
+          <Breadcrumbs items={[{ name: "Booking" }]} className="mb-5" />
           <p className="eyebrow">Booking</p>
           <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
             Book Your <span className="text-brand">Mobile Foot Care</span> Appointment

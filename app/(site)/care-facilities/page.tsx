@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import { Building2, CalendarClock, ClipboardList, Users } from "lucide-react";
 import { FacilitiesSection } from "@/components/home/HomeSections";
 import { CtaBand } from "@/components/ui/CtaBand";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Reveal } from "@/components/ui/Reveal";
 import { getHomeContent, getSettings } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Foot Care for Hospitals & Care Facilities in Calgary",
-  description:
-    "On-site foot care nursing for hospitals, retirement homes, assisted living and long-term care facilities in Calgary. Bedside care for patients and scheduled visits for residents.",
-  alternates: { canonical: "/care-facilities" },
-};
+export const metadata = buildMetadata({
+  title: "Foot Care for Hospitals & Care Facilities in Calgary | Foot Aid",
+  description: "On-site foot care nursing for hospitals, retirement homes and long-term care in Calgary. Bedside care and scheduled resident visits.",
+  path: "/care-facilities",
+});
 
 const BENEFITS = [
   { Icon: CalendarClock, title: "Regular Schedule", text: "Recurring visits planned around your facility's routine." },
@@ -23,6 +23,9 @@ export default async function CareFacilitiesPage() {
   const [c, settings] = await Promise.all([getHomeContent(), getSettings()]);
   return (
     <>
+      <div className="bg-soft pt-8">
+        <Breadcrumbs items={[{ name: "Hospitals & Facilities" }]} className="container-x" />
+      </div>
       <FacilitiesSection c={c} asPage />
       <section className="py-14 sm:py-20" aria-labelledby="benefits-heading">
         <div className="container-x">

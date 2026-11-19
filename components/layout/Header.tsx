@@ -47,13 +47,13 @@ export function Header({ logoUrl, businessName, phone }: { logoUrl?: string; bus
         <Logo logoUrl={logoUrl} name={businessName} />
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-7 xl:gap-8">
+          <ul className="flex items-center gap-4 xl:gap-7">
             {NAV_LINKS.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
                   aria-current={isActive(l.href) ? "page" : undefined}
-                  className={`relative py-2 text-[13.5px] font-medium transition-colors hover:text-brand ${
+                  className={`relative whitespace-nowrap py-2 text-[13px] font-medium xl:text-[13.5px] transition-colors hover:text-brand ${
                     isActive(l.href)
                       ? "text-brand after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-brand"
                       : "text-ink"
@@ -66,8 +66,9 @@ export function Header({ logoUrl, businessName, phone }: { logoUrl?: string; bus
           </ul>
         </nav>
 
-        <Link href="/booking" className="btn-primary hidden px-5 py-2.5 text-[13px] lg:inline-flex">
-          Book an Appointment
+        <Link href="/booking" className="btn-primary hidden whitespace-nowrap px-4 py-2.5 text-[13px] lg:inline-flex xl:px-5">
+          <span className="xl:hidden">Book Now</span>
+          <span className="hidden xl:inline">Book an Appointment</span>
         </Link>
 
         <button

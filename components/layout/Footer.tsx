@@ -3,6 +3,7 @@ import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/Icon";
 import { FOOTER_EXTRA_LINKS, NAV_LINKS, telHref } from "@/lib/site";
+import { LOCATION_PAGES } from "@/lib/landing";
 import type { HomeContent, SiteSettingsData } from "@/lib/defaults";
 
 export function Footer({ settings, home }: { settings: SiteSettingsData; home: HomeContent }) {
@@ -84,6 +85,17 @@ export function Footer({ settings, home }: { settings: SiteSettingsData; home: H
           </Link>
         </div>
       </div>
+      <nav aria-label="Areas we serve" className="border-t border-[#e6e6e6]">
+        <div className="container-x flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-4 text-[13px] text-muted sm:justify-start">
+          <span className="font-semibold text-ink">Mobile foot care in:</span>
+          <span>Calgary</span>
+          {LOCATION_PAGES.map((l) => (
+            <Link key={l.slug} href={`/locations/${l.slug}`} className="hover:text-brand hover:underline">
+              {l.town}
+            </Link>
+          ))}
+        </div>
+      </nav>
       <div className="border-t border-[#e6e6e6]">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-center text-xs text-muted sm:flex-row sm:text-left">
           <p>

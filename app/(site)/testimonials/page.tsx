@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { getPublishedTestimonials, getSettings } from "@/lib/content";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Testimonials",
-  description: "Read what clients in Calgary say about Foot Aid's mobile foot care service.",
-  alternates: { canonical: "/testimonials" },
-};
+export const metadata = buildMetadata({
+  title: "Client Reviews | Foot Aid Mobile Foot Care in Calgary",
+  description: "Read genuine reviews from Foot Aid clients across Calgary who receive mobile foot care at home, in care facilities and in hospital.",
+  path: "/testimonials",
+});
 
 export default async function TestimonialsPage() {
   const [items, settings] = await Promise.all([getPublishedTestimonials(), getSettings()]);
@@ -21,6 +21,7 @@ export default async function TestimonialsPage() {
         title={"Kind Words From\nOur Clients"}
         highlight="Our Clients"
         intro="Feedback from clients across Calgary who receive mobile foot care at home, in care facilities and in hospital."
+        breadcrumbs={[{ name: "Testimonials" }]}
       />
       <section className="py-14 sm:py-20">
         <div className="container-x">
