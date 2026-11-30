@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { track } from "@/lib/track";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
 import { toast } from "sonner";
-import { CircleCheck, LoaderCircle, Send } from "lucide-react";
+import { LoaderCircle, Send } from "lucide-react";
 import { bookingSchema, LOCATION_OPTIONS, SERVICE_OPTIONS } from "@/lib/validations";
 import { Field, fieldA11y, applyServerErrors } from "./Field";
 
@@ -22,7 +23,7 @@ function today() {
 const TIMES = ["Morning (9am - 12pm)", "Afternoon (12pm - 3pm)", "Late Afternoon (3pm - 6pm)", "Flexible"];
 
 export function BookingForm({ defaultService }: { defaultService?: string }) {
-  const [done, setDone] = useState<string | null>(null);
+  const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const initialService = (SERVICE_OPTIONS as readonly string[]).includes(defaultService ?? "")
     ? (defaultService as In["service"])
@@ -53,36 +54,16 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
         applyServerErrors(data.fieldErrors, setError as never);
         throw new Error(data.error || "We could not submit your request. Please try again.");
       }
-      setDone(values.name.split(" ")[0]);
+      track("generate_lead", { form: "booking", service: values.service, visit_location: values.locationType });
       reset();
       toast.success("Appointment request sent");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      router.push(`/booking/thank-you?name=${encodeURIComponent(values.name.split(" ")[0])}`);
     } catch (e) {
       const msg = (e as Error).message;
       setServerError(msg);
       toast.error(msg);
     }
   };
-
-  if (done) {
-    return (
-      <div className="card p-8 text-center sm:p-12" role="status">
-        <CircleCheck className="mx-auto h-14 w-14 text-brand" aria-hidden />
-        <h2 className="mt-5 text-2xl font-extrabold text-ink">Thank you, {done}!</h2>
-        <p className="mx-auto mt-3 max-w-md text-[16px] leading-relaxed text-muted">
-          Your appointment request has been received. We will contact you shortly to confirm your visit date and time.
-        </p>
-        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <button type="button" className="btn-outline" onClick={() => setDone(null)}>
-            Book Another Appointment
-          </button>
-          <Link href="/" className="btn-primary">
-            Back to Home
-          </Link>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="card p-6 sm:p-9" aria-describedby="booking-required">

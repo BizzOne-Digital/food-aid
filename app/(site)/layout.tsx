@@ -1,16 +1,24 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { OfferBar } from "@/components/layout/OfferBar";
+import { Analytics } from "@/components/analytics/Analytics";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getAboutContent, getActiveServices, getHomeContent, getSettings } from "@/lib/content";
-import { SITE_URL, telHref } from "@/lib/site";
+import { getAboutContent, getActiveServices, getHomeContent, getPublishedTestimonials, getSettings } from "@/lib/content";
+import { MIN_PUBLISHED_REVIEWS, SITE_URL, telHref } from "@/lib/site";
 import { resolveImageUrl } from "@/lib/image";
 import { serviceHref } from "@/lib/landing";
 
 export const revalidate = 300;
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const [settings, home, about, services] = await Promise.all([getSettings(), getHomeContent(), getAboutContent(), getActiveServices()]);
+  const [settings, home, about, services, reviews] = await Promise.all([
+    getSettings(),
+    getHomeContent(),
+    getAboutContent(),
+    getActiveServices(),
+    getPublishedTestimonials(),
+  ]);
+  const showTestimonials = reviews.length >= MIN_PUBLISHED_REVIEWS;
   const sameAs = Object.values(settings.social).filter((u) => /^https?:\/\//.test(u));
   return (
     <>
@@ -30,6 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
           address: { "@type": "PostalAddress", addressLocality: "Calgary", addressRegion: "AB", addressCountry: "CA" },
           areaServed: about.serviceAreas.map((name) => ({ "@type": "City", name: `${name}, AB` })),
           ...(sameAs.length ? { sameAs } : {}),
+          ...(settings.nurse.name.trim() ? { employee: { "@id": `${SITE_URL}/about#nurse` } } : {}),
           knowsAbout: ["Mobile foot care", "Senior foot care", "Diabetic foot care", "Nail trimming", "Corn and callus care"],
           hasOfferCatalog: {
             "@type": "OfferCatalog",
@@ -42,9 +51,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
         }}
       />
       {settings.offerEnabled && settings.offerText && <OfferBar text={settings.offerText} />}
-      <Header logoUrl={settings.logoUrl} businessName={settings.businessName} phone={settings.phone} />
+      <Header logoUrl={settings.logoUrl} businessName={settings.businessName} phone={settings.phone} showTestimonials={showTestimonials} />
       <main id="main">{children}</main>
-      <Footer settings={settings} home={home} />
+      <Analytics />
+      <Footer settings={settings} home={home} showTestimonials={showTestimonials} />
     </>
   );
 }

@@ -8,12 +8,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getSettings } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 import { IMAGES } from "@/lib/defaults";
-import { LOCATION_PAGES, locationBySlug, serviceLandingBySlug } from "@/lib/landing";
+import { LOCATIONS_ENABLED, LOCATION_PAGES, locationBySlug, serviceLandingBySlug } from "@/lib/landing";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return LOCATION_PAGES.map((p) => ({ town: p.slug }));
+  return LOCATIONS_ENABLED ? LOCATION_PAGES.map((p) => ({ town: p.slug })) : [];
 }
 
 type Props = { params: Promise<{ town: string }> };
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function LocationPage({ params }: Props) {
-  const page = locationBySlug((await params).town);
+  const page = LOCATIONS_ENABLED ? locationBySlug((await params).town) : undefined;
   if (!page) notFound();
   const settings = await getSettings();
   const services = page.services.map((s) => serviceLandingBySlug(s)).filter((s) => s !== undefined);
@@ -77,7 +77,7 @@ export default async function LocationPage({ params }: Props) {
             <ul className="mt-6 space-y-3">
               {services.map((s) => (
                 <li key={s.slug}>
-                  <Link href={`/services/${s.slug}`} className="card flex items-start gap-3 p-5 transition hover:-translate-y-0.5 hover:shadow-card-hover">
+                  <Link href={`/${s.slug}`} className="card flex items-start gap-3 p-5 transition hover:-translate-y-0.5 hover:shadow-card-hover">
                     <CircleCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand" aria-hidden />
                     <span>
                       <span className="block font-bold text-ink">{s.name}</span>

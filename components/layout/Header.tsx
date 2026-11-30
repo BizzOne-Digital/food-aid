@@ -5,9 +5,20 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, Phone, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
-import { NAV_LINKS, telHref } from "@/lib/site";
+import { navLinks, telHref } from "@/lib/site";
 
-export function Header({ logoUrl, businessName, phone }: { logoUrl?: string; businessName: string; phone: string }) {
+export function Header({
+  logoUrl,
+  businessName,
+  phone,
+  showTestimonials = true,
+}: {
+  logoUrl?: string;
+  businessName: string;
+  phone: string;
+  showTestimonials?: boolean;
+}) {
+  const links = navLinks(showTestimonials);
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -48,7 +59,7 @@ export function Header({ logoUrl, businessName, phone }: { logoUrl?: string; bus
 
         <nav aria-label="Main" className="hidden lg:block">
           <ul className="flex items-center gap-4 xl:gap-7">
-            {NAV_LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -92,7 +103,7 @@ export function Header({ logoUrl, businessName, phone }: { logoUrl?: string; bus
       >
         <nav aria-label="Mobile" className="container-x py-4">
           <ul className="flex flex-col">
-            {NAV_LINKS.map((l) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}

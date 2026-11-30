@@ -8,31 +8,31 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getActiveServices, getSettings } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
-import { LOCATION_PAGES, SERVICE_PAGES, serviceLandingBySlug } from "@/lib/landing";
+import { LOCATION_PAGES, SERVICE_PAGES, locationHref, serviceLandingBySlug } from "@/lib/landing";
 import { resolveImageUrl } from "@/lib/image";
 import { SITE_URL, telHref } from "@/lib/site";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SERVICE_PAGES.map((p) => ({ slug: p.slug }));
+  return SERVICE_PAGES.map((p) => ({ service: p.slug }));
 }
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ service: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = serviceLandingBySlug((await params).slug);
+  const page = serviceLandingBySlug((await params).service);
   if (!page) return {};
-  return buildMetadata({ title: page.title, description: page.description, path: `/services/${page.slug}` });
+  return buildMetadata({ title: page.title, description: page.description, path: `/${page.slug}` });
 }
 
 export default async function ServiceLandingPage({ params }: Props) {
-  const page = serviceLandingBySlug((await params).slug);
+  const page = serviceLandingBySlug((await params).service);
   if (!page) notFound();
   const [services, settings] = await Promise.all([getActiveServices(), getSettings()]);
   const record = services.find((s) => s.slug === page.serviceSlugs[0]);
   const related = page.related.map((r) => serviceLandingBySlug(r)).filter((r) => r !== undefined);
-  const url = `${SITE_URL}/services/${page.slug}`;
+  const url = `${SITE_URL}/${page.slug}`;
 
   return (
     <>
@@ -155,7 +155,7 @@ export default async function ServiceLandingPage({ params }: Props) {
                 <ul className="mt-3 space-y-2">
                   {related.map((r) => (
                     <li key={r.slug}>
-                      <Link href={`/services/${r.slug}`} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 font-semibold text-ink hover:bg-soft hover:text-brand">
+                      <Link href={`/${r.slug}`} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 font-semibold text-ink hover:bg-soft hover:text-brand">
                         {r.name} <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
                       </Link>
                     </li>
@@ -176,9 +176,13 @@ export default async function ServiceLandingPage({ params }: Props) {
                 Calgary and nearby communities:{" "}
                 {LOCATION_PAGES.map((l, i) => (
                   <span key={l.slug}>
-                    <Link href={`/locations/${l.slug}`} className="font-semibold text-ink underline-offset-2 hover:text-brand hover:underline">
-                      {l.town}
-                    </Link>
+                    {locationHref(l.town) ? (
+                      <Link href={locationHref(l.town)!} className="font-semibold text-ink underline-offset-2 hover:text-brand hover:underline">
+                        {l.town}
+                      </Link>
+                    ) : (
+                      <span className="font-semibold text-ink">{l.town}</span>
+                    )}
                     {i < LOCATION_PAGES.length - 1 ? ", " : "."}
                   </span>
                 ))}

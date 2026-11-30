@@ -24,6 +24,26 @@ const SECTIONS: SectionDef[] = [
     ],
   },
   {
+    title: "Nurse Profile",
+    description: "Shown on the About page as Meet Your Foot Care Nurse. Use only details confirmed by the client. The section stays hidden until a name is entered.",
+    fields: [
+      {
+        key: "nurse",
+        label: "Nurse",
+        type: "group",
+        fields: [
+          { key: "name", label: "Full Name", type: "text" },
+          { key: "jobTitle", label: "Designation (e.g. Licensed Practical Nurse, LPN)", type: "text" },
+          { key: "credential", label: "Training (e.g. Advanced Foot Care Certificate)", type: "text" },
+          { key: "registration", label: "Registration (e.g. CLPNA #12345, only if the client agrees)", type: "text" },
+          { key: "experience", label: "Experience (e.g. 10+ years in nursing)", type: "text" },
+          { key: "bio", label: "Short Personal Note", type: "textarea", rows: 4 },
+          { key: "image", label: "Photo", type: "image", folder: "pages" },
+        ],
+      },
+    ],
+  },
+  {
     title: "Social Links",
     fields: [
       {
@@ -34,7 +54,7 @@ const SECTIONS: SectionDef[] = [
           { key: "facebook", label: "Facebook URL", type: "text" },
           { key: "instagram", label: "Instagram URL", type: "text" },
           { key: "linkedin", label: "LinkedIn URL", type: "text" },
-          { key: "google", label: "Google Business Profile URL", type: "text" },
+          { key: "google", label: "Google review link (Google Business Profile)", type: "text" },
         ],
       },
     ],

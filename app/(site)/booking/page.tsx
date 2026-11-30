@@ -7,8 +7,8 @@ import { telHref } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Book a Mobile Foot Care Visit in Calgary | Foot Aid",
-  description: "Book a mobile foot care nurse visit in Calgary. Home, facility or hospital. Free assessment for new clients.",
+  title: "Book Mobile Foot Care in Calgary | Foot Aid",
+  description: "Book a mobile foot care nurse in Calgary for senior, diabetic and routine foot care. New clients get a free assessment and 20% off the first treatment.",
   path: "/booking",
 });
 

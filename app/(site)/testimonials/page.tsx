@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { MIN_PUBLISHED_REVIEWS } from "@/lib/site";
 import { PageHero } from "@/components/ui/PageHero";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { TestimonialCard } from "@/components/ui/TestimonialCard";
@@ -6,11 +8,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getPublishedTestimonials, getSettings } from "@/lib/content";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata = buildMetadata({
-  title: "Client Reviews | Foot Aid Mobile Foot Care in Calgary",
-  description: "Read genuine reviews from Foot Aid clients across Calgary who receive mobile foot care at home, in care facilities and in hospital.",
+const META = {
+  title: "Foot Aid Reviews | Mobile Foot Care in Calgary",
+  description: "Read real reviews from Calgary clients who receive mobile foot care from Foot Aid at home, in care facilities and in hospital.",
   path: "/testimonials",
-});
+};
+
+export async function generateMetadata(): Promise<Metadata> {
+  const reviews = await getPublishedTestimonials();
+  return buildMetadata({ ...META, noindex: reviews.length < MIN_PUBLISHED_REVIEWS });
+}
 
 export default async function TestimonialsPage() {
   const [items, settings] = await Promise.all([getPublishedTestimonials(), getSettings()]);
@@ -31,9 +38,16 @@ export default async function TestimonialsPage() {
               <p className="mt-3 leading-relaxed text-muted">
                 We only publish genuine reviews from our clients. Have you received care from us? We would love to hear about your experience.
               </p>
-              <Link href="/contact?subject=Client%20feedback" className="btn-outline mt-6">
-                Share Your Feedback
-              </Link>
+              <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+                {settings.social.google && (
+                  <a href={settings.social.google} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    Leave us a Google review
+                  </a>
+                )}
+                <Link href="/contact?subject=Client%20feedback" className="btn-outline">
+                  Share Your Feedback
+                </Link>
+              </div>
             </div>
           ) : (
             <ul className="columns-1 gap-6 sm:columns-2 lg:columns-3">

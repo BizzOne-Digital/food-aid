@@ -18,6 +18,13 @@ export const NAV_LINKS = [
 
 export const FOOTER_EXTRA_LINKS = [] as const;
 
+/** The Testimonials page is hidden from nav, the sitemap and search until this many real reviews are published. */
+export const MIN_PUBLISHED_REVIEWS = 3;
+
+export function navLinks(showTestimonials: boolean) {
+  return NAV_LINKS.filter((l) => showTestimonials || l.href !== "/testimonials");
+}
+
 export function telHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }

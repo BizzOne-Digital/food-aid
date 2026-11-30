@@ -8,8 +8,8 @@ import { telHref } from "@/lib/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: "Contact Foot Aid | Mobile Foot Care Nurse in Calgary",
-  description: "Contact Foot Aid for mobile foot care in Calgary and area. Call 587-707-1099, email or send a message to book your visit.",
+  title: "Contact a Mobile Foot Care Nurse in Calgary | Foot Aid",
+  description: "Call, text or email Foot Aid for mobile foot care in Calgary, Airdrie, Chestermere, Cochrane, Okotoks and Strathmore. We come to you.",
   path: "/contact",
 });
 
@@ -30,7 +30,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
             <Breadcrumbs items={[{ name: "Contact" }]} className="mb-5" />
             <p className="eyebrow">Contact Us</p>
             <h1 className="mt-4 text-[34px] font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl">
-              Contact Your Calgary <span className="text-brand">Mobile Foot Care Nurse</span>
+              Contact Foot Aid, <span className="text-brand">Mobile Foot Care</span> in Calgary
             </h1>
             <p className="mt-4 text-lg text-muted">
               Have a question about our services or service area? Send a message or call us directly.

@@ -256,7 +256,7 @@ export const defaultHome: HomeContent = {
   driveTitle: "No clinic. No waiting room.",
   driveHighlight: "We come to you.",
   driveSubtitle: "Safe, professional foot care from an Advanced Foot Care Nurse.",
-  driveAreas: "Serving Calgary, Airdrie, Chestermere, Cochrane, Okotoks and surrounding areas.",
+  driveAreas: "Serving Calgary, Airdrie, Chestermere, Cochrane, Okotoks, Strathmore and surrounding areas.",
   driveCtaKicker: "Now Booking",
   driveCtaLabel: "Book Your Visit",
   finalCtaTitle: "Give Your Feet the Care They Deserve",
@@ -338,6 +338,16 @@ export const defaultAbout: AboutContent = {
   ctaLabel: "Book an Appointment",
 };
 
+export type NurseProfile = {
+  name: string;
+  jobTitle: string;
+  credential: string;
+  registration: string;
+  experience: string;
+  bio: string;
+  image: string;
+};
+
 export type SocialLinks = { facebook: string; instagram: string; linkedin: string; google: string };
 
 export type SiteSettingsData = {
@@ -351,6 +361,7 @@ export type SiteSettingsData = {
   logoUrl: string;
   faviconUrl: string;
   social: SocialLinks;
+  nurse: NurseProfile;
   offerEnabled: boolean;
   offerPercentage: string;
   offerText: string;
@@ -371,6 +382,8 @@ export const defaultSettings: SiteSettingsData = {
   logoUrl: "",
   faviconUrl: "",
   social: { facebook: "", instagram: "", linkedin: "", google: "" },
+  // Filled by the client only. The About page section stays hidden while the name is empty.
+  nurse: { name: "", jobTitle: "", credential: "", registration: "", experience: "", bio: "", image: "" },
   offerEnabled: true,
   offerPercentage: "20%",
   offerText: "New clients: 20% OFF your first treatment visit, plus a Free Foot Assessment.",

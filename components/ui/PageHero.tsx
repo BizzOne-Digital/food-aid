@@ -32,14 +32,26 @@ export function PageHero({
             {lines.map((line, i) => (
               <span key={i} className="block">
                 {highlight && line.includes(highlight) ? (
-                  <>
-                    {line.split(highlight)[0]}
-                    <span className="text-brand">{highlight}</span>
-                    {line.split(highlight)[1]}
-                  </>
+                  (() => {
+                    const [before, after = ""] = line.split(highlight);
+                    // Keep trailing punctuation inside the highlight so crawlers don't read "Foot Care ,".
+                    const punct = after.match(/^[,.:;!?]+/)?.[0] ?? "";
+                    return (
+                      <>
+                        {before}
+                        <span className="text-brand">
+                          {highlight}
+                          {punct}
+                        </span>
+                        {after.slice(punct.length)}
+                      </>
+                    );
+                  })()
                 ) : (
                   line
                 )}
+                {/* Space between visual lines so crawlers read "Care, Delivered", not "Care,Delivered". */}
+                {i < lines.length - 1 ? " " : null}
               </span>
             ))}
           </h1>

@@ -27,7 +27,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     serviceSlugs: ["diabetic-foot-care"],
     bookingService: "Diabetic Foot Care",
     name: "Diabetic Foot Care",
-    title: "Diabetic Foot Care in Calgary | Mobile Nurse | Foot Aid",
+    title: "Diabetic Foot Care at Home in Calgary | Foot Aid",
     h1: "Diabetic Foot Care in Calgary",
     description:
       "Mobile diabetic foot care in Calgary. Nail and skin care and foot checks at home, in a facility or hospital. Free assessment for new clients.",
@@ -81,7 +81,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     serviceSlugs: ["senior-foot-care"],
     bookingService: "Senior Foot Care",
     name: "Senior Foot Care",
-    title: "Senior Foot Care in Calgary | Mobile Nurse | Foot Aid",
+    title: "Senior Foot Care at Home in Calgary | Foot Aid",
     h1: "Senior Foot Care in Calgary",
     description:
       "Gentle mobile foot care for Calgary seniors at home or in residence. Nail care, corn and callus care and foot checks. Free assessment for new clients.",
@@ -179,7 +179,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
           "Infection needs medical assessment. We will check the toe and advise you to see your doctor if it looks infected, then help with nail care once it has settled.",
       },
     ],
-    related: ["onyfix-nail-correction-calgary", "thick-toenail-care-calgary", "diabetic-foot-care-calgary"],
+    related: ["onyfix-calgary", "thick-toenail-care-calgary", "diabetic-foot-care-calgary"],
   },
   {
     slug: "thick-toenail-care-calgary",
@@ -234,7 +234,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     related: ["senior-foot-care-calgary", "diabetic-foot-care-calgary", "ingrown-toenail-care-calgary"],
   },
   {
-    slug: "onyfix-nail-correction-calgary",
+    slug: "onyfix-calgary",
     serviceSlugs: ["onyfix-correction", "involuted-nail-care"],
     bookingService: "Onyfix Correction",
     name: "Onyfix Nail Correction",
@@ -289,7 +289,7 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     serviceSlugs: ["corn-care", "callus-care"],
     bookingService: "Corn Care",
     name: "Corn and Callus Care",
-    title: "Corn & Callus Care in Calgary | Mobile Nurse | Foot Aid",
+    title: "Corn and Callus Care in Calgary | Foot Aid",
     h1: "Corn and Callus Care in Calgary",
     description:
       "Professional corn and callus care by a mobile foot care nurse in Calgary. Relief from hard, painful skin at your home or facility.",
@@ -338,6 +338,12 @@ export const SERVICE_PAGES: ServiceLanding[] = [
     related: ["diabetic-foot-care-calgary", "senior-foot-care-calgary", "thick-toenail-care-calgary"],
   },
 ];
+
+/**
+ * Location pages stay off until the client confirms which towns the nurse visits often and supplies
+ * local details (SEO audit T10). While false: no routes, no links, not in the sitemap.
+ */
+export const LOCATIONS_ENABLED = false;
 
 export type LocationLanding = {
   slug: string;
@@ -432,7 +438,7 @@ export const LOCATION_PAGES: LocationLanding[] = [
         answer: "Often, yes. Share your address when you book and we will confirm whether it is within our current service area.",
       },
     ],
-    services: ["ingrown-toenail-care-calgary", "onyfix-nail-correction-calgary", "corn-and-callus-care-calgary"],
+    services: ["ingrown-toenail-care-calgary", "onyfix-calgary", "corn-and-callus-care-calgary"],
   },
   {
     slug: "okotoks",
@@ -499,7 +505,7 @@ export function landingForServiceSlug(serviceSlug: string) {
 /** Link target for a service card: dedicated page when available, otherwise the /services anchor. */
 export function serviceHref(serviceSlug: string) {
   const page = landingForServiceSlug(serviceSlug);
-  return page ? `/services/${page.slug}` : `/services#${serviceSlug}`;
+  return page ? `/${page.slug}` : `/services#${serviceSlug}`;
 }
 
 /** Alt text for service images, keyed by the admin service slug. */
@@ -521,6 +527,7 @@ export const serviceImageAlt = (slug: string, title: string) =>
 
 /** Town name -> location page path (Calgary is the main service area, so it has no separate page). */
 export function locationHref(town: string) {
+  if (!LOCATIONS_ENABLED) return null;
   const page = LOCATION_PAGES.find((p) => p.town.toLowerCase() === town.trim().toLowerCase());
   return page ? `/locations/${page.slug}` : null;
 }

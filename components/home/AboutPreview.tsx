@@ -35,6 +35,7 @@ export function AboutPreview({ c }: { c: HomeContent }) {
               {titleLines.map((l, i) => (
                 <span key={i} className="block">
                   {l}
+                  {i < titleLines.length - 1 ? " " : null}
                 </span>
               ))}
             </h2>

@@ -2,11 +2,11 @@ import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/ui/Icon";
-import { FOOTER_EXTRA_LINKS, NAV_LINKS, telHref } from "@/lib/site";
-import { LOCATION_PAGES } from "@/lib/landing";
+import { FOOTER_EXTRA_LINKS, navLinks, telHref } from "@/lib/site";
+import { LOCATION_PAGES, locationHref } from "@/lib/landing";
 import type { HomeContent, SiteSettingsData } from "@/lib/defaults";
 
-export function Footer({ settings, home }: { settings: SiteSettingsData; home: HomeContent }) {
+export function Footer({ settings, home, showTestimonials = true }: { settings: SiteSettingsData; home: HomeContent; showTestimonials?: boolean }) {
   const socials = [
     { href: settings.social.facebook, label: "Facebook", Icon: FacebookIcon },
     { href: settings.social.instagram, label: "Instagram", Icon: InstagramIcon },
@@ -39,9 +39,9 @@ export function Footer({ settings, home }: { settings: SiteSettingsData; home: H
         </div>
 
         <nav aria-label="Footer">
-          <h2 className="text-[15px] font-bold text-ink">Quick Links</h2>
+          <p className="text-[15px] font-bold text-ink">Quick Links</p>
           <ul className="mt-4 space-y-2">
-            {[...NAV_LINKS, ...FOOTER_EXTRA_LINKS].map((l) => (
+            {[...navLinks(showTestimonials), ...FOOTER_EXTRA_LINKS].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className="text-[13.5px] text-ink/80 transition hover:text-brand">
                   {l.label}
@@ -52,7 +52,7 @@ export function Footer({ settings, home }: { settings: SiteSettingsData; home: H
         </nav>
 
         <div>
-          <h2 className="text-[15px] font-bold text-ink">Contact Us</h2>
+          <p className="text-[15px] font-bold text-ink">Contact Us</p>
           <ul className="mt-4 space-y-3.5 text-[13.5px] text-ink/80">
             <li>
               <a href={`mailto:${settings.email}`} className="flex items-start gap-3 transition hover:text-brand">
@@ -78,7 +78,7 @@ export function Footer({ settings, home }: { settings: SiteSettingsData; home: H
         </div>
 
         <div className="lg:border-l lg:border-[#dedede] lg:pl-8">
-          <h2 className="text-[15px] font-bold text-ink">{home.footerCtaTitle}</h2>
+          <p className="text-[15px] font-bold text-ink">{home.footerCtaTitle}</p>
           <p className="mt-4 text-[13.5px] leading-relaxed text-muted">{home.footerCtaText}</p>
           <Link href="/booking" className="btn-primary mt-5 px-7">
             {home.footerCtaLabel} <ArrowRight className="h-4 w-4" aria-hidden />
@@ -89,11 +89,16 @@ export function Footer({ settings, home }: { settings: SiteSettingsData; home: H
         <div className="container-x flex flex-wrap items-center justify-center gap-x-4 gap-y-1 py-4 text-[13px] text-muted sm:justify-start">
           <span className="font-semibold text-ink">Mobile foot care in:</span>
           <span>Calgary</span>
-          {LOCATION_PAGES.map((l) => (
-            <Link key={l.slug} href={`/locations/${l.slug}`} className="hover:text-brand hover:underline">
-              {l.town}
-            </Link>
-          ))}
+          {LOCATION_PAGES.map((l) => {
+            const href = locationHref(l.town);
+            return href ? (
+              <Link key={l.slug} href={href} className="hover:text-brand hover:underline">
+                {l.town}
+              </Link>
+            ) : (
+              <span key={l.slug}>{l.town}</span>
+            );
+          })}
         </div>
       </nav>
       <div className="border-t border-[#e6e6e6]">

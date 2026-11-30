@@ -47,17 +47,14 @@ export function Hero({ c }: { c: HomeContent }) {
 
       <div className="container-x relative">
         <div className="max-w-[680px] py-12 sm:py-16 lg:flex lg:min-h-[clamp(540px,calc(100vh-66px),620px)] lg:flex-col lg:justify-center lg:py-14">
-          {/* The eyebrow sits inside the H1 so the heading carries the main keyword ("... in Calgary"). */}
-          <h1 className="animate-fade-up text-[40px] font-extrabold leading-[1.05] tracking-tight text-ink sm:text-[50px] lg:text-[54px]">
-            <span className="eyebrow mb-4 block">
-              {c.heroEyebrow}
-              <span className="sr-only">:</span>
-            </span>
-            <span className="block">{c.heroTitleLine1}</span>
+          {/* SEO: the keyword line is the H1; the large slogan is a styled subheading (same look as before). */}
+          <h1 className="eyebrow animate-fade-up">{c.heroEyebrow}</h1>
+          <p className="mt-4 animate-fade-up text-[40px] font-extrabold leading-[1.05] tracking-tight text-ink [animation-delay:80ms] sm:text-[50px] lg:text-[54px]">
+            <span className="block">{c.heroTitleLine1} </span>
             <span className="block">
               <span className="text-brand">{c.heroHighlight}</span> {c.heroTitleAfter}
             </span>
-          </h1>
+          </p>
           <p className="mt-5 max-w-[460px] animate-fade-up text-[17px] leading-relaxed text-ink/85 [animation-delay:160ms] sm:text-lg">
             {c.heroDescription}
           </p>

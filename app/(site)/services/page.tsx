@@ -14,8 +14,8 @@ import { buildMetadata } from "@/lib/seo";
 import { landingForServiceSlug, serviceHref, serviceImageAlt } from "@/lib/landing";
 
 export const metadata = buildMetadata({
-  title: "Foot Care Services in Calgary: Senior, Diabetic & Nail Care | Foot Aid",
-  description: "Mobile foot care in Calgary: diabetic, senior, thick and ingrown nail, corn and callus care and Onyfix. Free assessment for new clients.",
+  title: "Mobile Foot Care Services in Calgary | Foot Aid",
+  description: "Nurse-led foot care at home in Calgary: diabetic, senior foot care, nail trimming, ingrown nails, corns, calluses and Onyfix. Free assessment for new clients.",
   path: "/services",
 });
 
@@ -44,8 +44,8 @@ export default async function ServicesPage() {
       />
       <PageHero
         eyebrow="Our Services"
-        title="Foot Care Services in Calgary"
-        highlight="Foot Care Services"
+        title="Mobile Foot Care Services in Calgary"
+        highlight="Mobile Foot Care Services"
         intro="Mobile-only foot care nursing in Calgary for people of all ages. We come to your home, care facility or hospital. New clients start with a free foot assessment."
         image={IMAGES.footHold}
         imageAlt="Nurse holding a client's foot during an assessment"

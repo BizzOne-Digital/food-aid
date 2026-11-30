@@ -2,6 +2,7 @@ import Image from "next/image";
 import { CheckCircle2, MapPin } from "lucide-react";
 import Link from "next/link";
 import { PageHero } from "@/components/ui/PageHero";
+import { NurseProfile } from "@/components/about/NurseProfile";
 import { locationHref } from "@/lib/landing";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { Icon } from "@/components/ui/Icon";
@@ -40,6 +41,7 @@ export default async function AboutPage() {
   return (
     <>
       <PageHero eyebrow={c.eyebrow} title={c.title} highlight="Foot Care" intro={c.intro} image={c.heroImage} imageAlt="Nurse smiling with a senior client" breadcrumbs={[{ name: "About Us" }]} />
+      <NurseProfile nurse={settings.nurse} />
 
       <Split s={c.story} eyebrow="Who We Are" alt="Foot care nurse visiting a client at home" />
       <div className="bg-soft">
