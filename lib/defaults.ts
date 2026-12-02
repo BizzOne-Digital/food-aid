@@ -179,7 +179,7 @@ export const defaultHome: HomeContent = {
   safetyTitle: "Careful, Hygienic Care Wherever You Are",
   safetyText:
     "We follow infection-prevention practices at every visit and are always happy to explain how our instruments are cleaned and prepared.",
-  safetyImage: "/images/img1.webp",
+  safetyImage: "/images/img6.webp",
   safetyPoints: [
     "Clean instruments prepared for each client",
     "Disposable gloves and single-use supplies where appropriate",
@@ -191,7 +191,7 @@ export const defaultHome: HomeContent = {
   facilitiesTitle: "On-Site Foot Care for Hospitals & Care Facilities",
   facilitiesText:
     "We provide on-site foot care in hospitals, retirement homes, assisted living residences and long-term care facilities across Calgary, for individual patients or scheduled visits for multiple residents.",
-  facilitiesImage: "/images/img2.webp",
+  facilitiesImage: "/images/img3.webp",
   facilitiesPoints: [
     "Bedside foot care for hospital patients",
     "Scheduled on-site visits for multiple residents",
@@ -292,7 +292,7 @@ export const defaultAbout: AboutContent = {
   title: "Professional Foot Care,\nDelivered to Your Home",
   intro:
     "Foot Aid is a mobile-only foot care nurse service. We bring professional foot care to homes, care facilities and hospitals across Calgary and surrounding areas, for people of all ages.",
-  heroImage: "/images/img2.webp",
+  heroImage: "/images/hero.webp",
   story: {
     title: "Our Story",
     body:
@@ -319,7 +319,7 @@ export const defaultAbout: AboutContent = {
     "Hospital patients and those recovering from illness or surgery",
     "Anyone who finds it difficult to reach or care for their own feet",
   ],
-  whoWeHelpImage: "/images/img5.webp",
+  whoWeHelpImage: "/images/service1.webp",
   whyChooseTitle: "Why Choose Us",
   whyChoose: [
     { icon: "Home", title: "Mobile-Only Visits", text: "We come to your home, facility or hospital." },
