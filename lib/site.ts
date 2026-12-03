@@ -16,7 +16,7 @@ export const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const FOOTER_EXTRA_LINKS = [] as const;
+export const FOOTER_EXTRA_LINKS = [{ href: "/blog", label: "Foot Care Blog" }] as const;
 
 /** The Testimonials page is hidden from nav, the sitemap and search until this many real reviews are published. */
 export const MIN_PUBLISHED_REVIEWS = 3;
